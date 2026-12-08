@@ -302,7 +302,7 @@ export const SYMBOL_META: Record<string, SymbolMetaEntry> = {
   ORCA: { name: "Orca", icon: "/icons/crypto/orca.png", categories: ["defi"] },
   FONE: { name: "apeonfone", icon: "/icons/crypto/fone.png", categories: ["meme"] },
   ORBIO: { name: "Orbio.so", icon: "/icons/crypto/orbio.png", categories: ["ai"] },
-  CPOOL: { name: "Clearpool [OLD]" icon: "/icons/crypto/cpool.png", categories: ["defi"] },
+  CPOOL: { name: "Clearpool [OLD]", icon: "/icons/crypto/cpool.png", categories: ["defi"] },
   AIX: { name: "AI XOVIA", icon: "/icons/crypto/aix.png", categories: ["meme"] },
   WELL: { name: "Moonwell", icon: "/icons/crypto/well.png", categories: ["defi"] },
   BICO: { name: "Biconomy", icon: "/icons/crypto/bico.png", categories: ["null"] },
