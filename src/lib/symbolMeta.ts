@@ -659,7 +659,7 @@ export const SYMBOL_META: Record<string, SymbolMetaEntry> = {
   CTC: { name: "Creditcoin", icon: "/icons/crypto/ctc.png", categories: ["smart-contracts"] },
   MBG: { name: "MBG By Multibank Group", icon: "/icons/crypto/mbg.png", categories: ["exchange-token"] },
   TRB: { name: "Tellor Tributes", icon: "/icons/crypto/trb.png", categories: ["defi"] },
-  SN53: { name: "EfficientFrontier", icon: "/icons/crypto/sn53.png", categories: ["ai"] },
+  SN53: { name: "engy", icon: "/icons/crypto/sn53.png", categories: ["ai"] },
   PATHUSD: { name: "pathUSD", icon: "/icons/crypto/pathusd.png", categories: ["stablecoin"] },
   GOHOME: { name: "GOHOME", icon: "/icons/crypto/gohome.png", categories: ["meme"] },
   CELO: { name: "Celo", icon: "/icons/crypto/celo.png", categories: ["smart-contracts"] },
