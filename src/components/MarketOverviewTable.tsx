@@ -5,7 +5,6 @@ import { UI } from "@/lib/ui";
 import DataStatusBadge from "@/components/DataStatusBadge";
 import Sparkline from "@/components/Sparkline";
 import SymbolCell from "@/components/SymbolCell";
-import { getFiat } from "@/lib/fiatStore";
 
 type OverviewItem = {
   rank: number;
@@ -68,6 +67,19 @@ function fmtAge(iso?: string | null) {
   return `hace ${h} h`;
 }
 
+function pageList(current: number, total: number, span = 1): (number | "…")[] {
+  const keep = new Set<number>([1, total, current]);
+  for (let i = 1; i <= span; i++) { keep.add(current - i); keep.add(current + i); }
+  const sorted = [...keep].filter(p => p >= 1 && p <= total).sort((a, b) => a - b);
+  const out: (number | "…")[] = [];
+  let prev = 0;
+  for (const p of sorted) {
+    if (p - prev > 1) out.push("…");
+    out.push(p); prev = p;
+  }
+  return out;
+}
+
 export default function MarketOverviewTable({ fiat: fiatProp }: { fiat?: string } = {}) {
   const [items, setItems] = useState<OverviewItem[]>([]);
   const [error, setError] = useState("");
@@ -83,9 +95,8 @@ export default function MarketOverviewTable({ fiat: fiatProp }: { fiat?: string 
       try {
         setError("");
         setStatus("refreshing");
-        const fiat = fiatProp ?? getFiat();
         const res = await fetch(
-          `/api/cryptolink/overview?fiat=${encodeURIComponent(fiat)}&page=${page}&limit=${PAGE_SIZE}`,
+          `/api/cryptolink/overview?fiat=USD&page=${page}&limit=${PAGE_SIZE}`,
           { headers: { accept: "application/json" } }
         );
         const json = await res.json();
@@ -104,14 +115,11 @@ export default function MarketOverviewTable({ fiat: fiatProp }: { fiat?: string 
     }
     load();
     const id = setInterval(load, 60000);   // data horaria, refresco tranquilo de la página actual
-    const onFiat = () => { setPage(1); load(); };
-    window.addEventListener("cryptolink:fiat" as any, onFiat);
     return () => {
       cancelled = true;
       clearInterval(id);
-      window.removeEventListener("cryptolink:fiat" as any, onFiat);
     };
-  }, [fiatProp, page]);
+  }, [page]);
 
   const age = fmtAge(updatedAt);
 
@@ -212,24 +220,45 @@ export default function MarketOverviewTable({ fiat: fiatProp }: { fiat?: string 
 
           {/* PAGINACIÓN */}
           {totalPages > 1 && (
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 14, marginTop: 16 }}>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, marginTop: 16 }}>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
                 style={pagerBtn(page <= 1)}
-              >
-                ← Anterior
-              </button>
-              <span style={{ fontSize: 13, opacity: 0.75, fontVariantNumeric: "tabular-nums" }}>
-                Página {page} de {totalPages}
-              </span>
-              <button
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page >= totalPages}
-                style={pagerBtn(page >= totalPages)}
-              >
-                Siguiente →
-              </button>
+            >
+              ←
+            </button>
+
+            {pageList(page, totalPages).map((p, i) =>
+              p === "…" ? (
+                <span key={`e${i}`} style={{ padding: "0 4px", opacity: 0.4, fontVariantNumeric: "tabular-nums" }}>…</span>
+              ) : (
+                <button
+                  key={p}
+                  onClick={() => setPage(p)}
+                  aria-current={p === page ? "page" : undefined}
+                  style={{
+                    minWidth: 34, height: 34, borderRadius: 8,
+                    border: `1px solid ${p === page ? UI.green : UI.border}`,
+                    background: p === page ? "rgba(46,229,157,0.12)" : "transparent",
+                    color: p === page ? UI.green : "inherit",
+                    fontWeight: p === page ? 800 : 500,
+                    fontVariantNumeric: "tabular-nums",
+                    cursor: "pointer",
+                  }}
+                >
+                  {p}
+                </button>
+              )
+            )}
+
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages}
+              style={pagerBtn(page >= totalPages)}
+            >
+              →
+            </button>
             </div>
           )}
         </>
