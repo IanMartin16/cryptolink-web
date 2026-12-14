@@ -822,7 +822,7 @@ export const SYMBOL_META: Record<string, SymbolMetaEntry> = {
   PRO: { name: "Propy", icon: "/icons/crypto/pro.png", categories: ["rwa"] },
   BRIDGE: { name: "HyBridge", icon: "/icons/crypto/bridge.png", categories: ["infra"] },
   LON: { name: "Tokenlon", icon: "/icons/crypto/lon.png", categories: ["dex"] },
-  SBC: { name: "Stable Coin", icon: "/icons/crypto/SBC.png", categories: ["stablecoin"] },
+  SBC: { name: "Stable Coin", icon: "/icons/crypto/sbc.png", categories: ["stablecoin"] },
   SI: { name: "Super Inu", icon: "/icons/crypto/si.png", categories: ["meme"] },
   SOGNI: { name: "Sogni AI", icon: "/icons/crypto/sogni.png", categories: ["ai"] },
   GAMA: { name: "Gama Token", icon: "/icons/crypto/gama.png", categories: ["gaming"] },
