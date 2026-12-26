@@ -289,7 +289,6 @@ export const SYMBOL_META: Record<string, SymbolMetaEntry> = {
   FOGO: { name: "Fogo", icon: "/icons/crypto/fogo.png", categories: ["smart-contracts"] },
   ZORA: { name: "Zora", icon: "/icons/crypto/zora.png", categories: ["launchpad"] },
   ONG: { name: "Ontology Gas", icon: "/icons/crypto/ong.png", categories: ["smart-contracts"] },
-  ASTRO: { name: "astronaut", icon: "/icons/crypto/astro.png", categories: ["meme"] },
   VTHO: { name: "VeThor", icon: "/icons/crypto/vtho.png", categories: ["smart-contracts"] },
   REZ: { name: "Renzo", icon: "/icons/crypto/rez.png", categories: ["defi"] },
   CVC: { name: "Civic", icon: "/icons/crypto/cvc.png", categories: ["null"] },
